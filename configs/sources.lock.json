@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "revision": "4acaa61dcef5f7610f43aa4d0b29c4559b970cd2",
+      "files_sha256": {
+        "LICENSE": "e5ff6b23454767530b5ce87125140fe04b2cb834f29bb735b37275eaf6519fb9",
+        "model.py": "08b2b99b9cc0e90732746471325185f2eb144795ee35338e0a02951015a856c6",
+        "data_utils_SSL.py": "8a32c93bb1cdfe4aaf440da7e658396afd83c799b2936272f34ad4a0a5c338b9",
+        "main_SSL_LA.py": "5a40ba2054589fbac1a93fbcccf75b596cbc9aad88e78872a86394984db83fc4",
+        "RawBoost.py": "96b7e9050a01b8dd83de4daf97032586c5b86946c759ac06d06f82295ec67660",
+        "README.md": "9905f2c5d5630a36c1d92bdf437555b7d02c4b4cef3b2c0997881a5169764184",
+        "requirements.txt": "40d06ad0324cc2493b3600ac397bbcce5982f542560c6da6ff1e4a4db3354a22",
+        "core_scripts/startup_config.py": "24368f3bf6ccce1f0516d617aa0c73606510ec8fe91da4753a190e76a8d9c2dd",
+        "evaluate_2021_LA.py": "04475cf8abe66a040866cdcd734f98e4547fd2cca020d7de78a9849c00ed424d",
+        "evaluate_2021_DF.py": "3b5f0cee44f932d70a18694868abb1835b136293b3297dd1a722976faa9198a7",
+        "eval_metric_LA.py": "db993ad03a892d1eb50f5fdef83cf2ac1dc9a1960aa743cc1b307540d8fc1964",
+        "eval_metrics_DF.py": "db993ad03a892d1eb50f5fdef83cf2ac1dc9a1960aa743cc1b307540d8fc1964",
+        "main_SSL_DF.py": "c34fa29e8072be11c7737d0a2d17059bceb81139d4a905aba1b5ce1936458ed0",
+        "database/ASVspoof_LA_cm_protocols/ASVspoof2019.LA.cm.train.trn.txt": "65a289e4009400b42bb4f1e47ac60938d93f7f595452d1f220d35defc3de8ab8",
+        "database/ASVspoof_LA_cm_protocols/ASVspoof2019.LA.cm.dev.trl.txt": "2fedaebf1ba3ae1a9bb7d3ec916804ac237b4eee063a27fa92e6549f03d129c7",
+        "database/ASVspoof_LA_cm_protocols/ASVspoof2019.LA.cm.eval.trl.txt": "84fce576efff092269a0a6ad247d2e9f2f7b4d4e25a4545efb2518da92708036",
+        "database/ASVspoof_LA_cm_protocols/ASVspoof2021.LA.cm.eval.trl.txt": "09b3928d59bfba15701f7c555b644d700c7a9143702ac5566fa9d374465a9e59",
+        "database/ASVspoof_DF_cm_protocols/ASVspoof2021.DF.cm.eval.trl.txt": "d65befecbac33a0b72101503b228119748f63a4e7f34f019f4e1dea55fb4961d",
+        "fairseq-a54021305d6b3c4c5959ac9395135f63202db8f1/LICENSE": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+      },
+      "license_files": [
+        "LICENSE",
+        "fairseq-a54021305d6b3c4c5959ac9395135f63202db8f1/LICENSE"
+      ],
+      "license_review": "pending",
+      "publication_allowed": false,
+      "name": "SSL_Anti-spoofing",
+      "url": "https://github.com/TakHemlata/SSL_Anti-spoofing.git"
+    },
+    {
+      "revision": "c18093fe4b56a0027a80bf9b9b1a23f932cbf14c",
+      "files_sha256": {
+        "LICENSE": "95ec7ebbdd1286f197fb41bbe45c06064c3e5afd778ad30a6acadf7a371c9ab9",
+        "convert_wav2vec2_from_fairseq.py": "3066f4c5959fb0b6d2f4c4caab78aeb5e9815c6846191ef47b6f43fc401d0466",
+        "lightning.py": "8ac9ade0a94c1ad6abbf5a7f81c34c6d9fd788bfd3ec490eda0ea936b105c196",
+        "prune.py": "5d25f075f659b6b96c9a2a70dd4af42e4bde90c53f4bf2fa140a9fe6011ee949",
+        "wav2vec2/hardconcrete.py": "ec90b17c3b621eb173d69a94a650f6163b613f6f1b8259d5bf726ebeeae29256",
+        "wav2vec2/model.py": "863609cc611aeef39909023f23b87cf7750f42cace9a14581c563f7550a8b93c",
+        "wav2vec2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wav2vec2/components.py": "a14ae85a84a96ba5b5d745062dfb95347ae8a0a15de9127f62d5e1e30164060b",
+        "wav2vec2/pruning_utils.py": "4e0bcb85509944f9e92f14b30f28656f9c8664d1f3e2e22c59e9dff866ab37be",
+        "dataset/audio_dataset.py": "50013cbbe88d710ff6475b746faf4269032987d1b98efbbb7dfe39d46b42759c",
+        "README.md": "1b983861397960326cd432b3cb91a8a1dc56daf0b3de1223ab70f0ed78fa8d4e"
+      },
+      "license_files": [
+        "LICENSE"
+      ],
+      "license_review": "pending",
+      "publication_allowed": false,
+      "name": "DPHuBERT",
+      "url": "https://github.com/pyf98/DPHuBERT.git"
+    }
+  ],
+  "implementation_ready": false,
+  "pending": [
+    "license review at pinned revisions",
+    "checkpoint provenance",
+    "official protocol/layout verification",
+    "XLS-R feature parity",
+    "Task-Aware unspecified configuration review"
+  ]
+}

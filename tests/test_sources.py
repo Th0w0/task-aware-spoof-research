@@ -1,11 +1,12 @@
 import json
+from copy import deepcopy
 from pathlib import Path
 import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
 
-from task_aware.sources import lock_sources, write_lock
+from task_aware.sources import lock_sources, verify_lock, write_lock
 
 
 class SourceLockTests(unittest.TestCase):
@@ -32,6 +33,18 @@ class SourceLockTests(unittest.TestCase):
                 record = lock_sources(source_root, project)
                 self.assertEqual(record['sources'][0]['revision'], git('rev-parse', 'HEAD').decode().strip())
                 self.assertFalse(record['implementation_ready'])
+                verify_lock(record, record)
+                for field, value in [('revision', '0' * 40), ('files_sha256', {}),
+                                     ('url', 'https://example.invalid/wrong.git'),
+                                     ('license_files', [])]:
+                    changed = deepcopy(record)
+                    changed['sources'][0][field] = value
+                    with self.assertRaisesRegex(ValueError, field):
+                        verify_lock(changed, record)
+                changed = deepcopy(record)
+                changed['sources'].append(changed['sources'][0])
+                with self.assertRaisesRegex(ValueError, 'duplicate'):
+                    verify_lock(changed, record)
                 output = root / 'sources.lock.json'
                 write_lock(output, record)
                 self.assertEqual(json.loads(output.read_text()), record)

@@ -1,38 +1,40 @@
 {
-  "status": "pending_remote_verification",
+  "status": "core_sources_locally_verified_review_incomplete",
   "sources": [
     {
       "name": "SSL_Anti-spoofing",
       "url": "https://github.com/TakHemlata/SSL_Anti-spoofing",
-      "revision": null,
-      "license_review": "pending",
+      "revision": "4acaa61dcef5f7610f43aa4d0b29c4559b970cd2",
+      "license_review": "root_notice_verified_dependency_notices_pending",
       "observed_license": {
         "spdx": "MIT",
-        "url": "https://github.com/TakHemlata/SSL_Anti-spoofing/blob/main/LICENSE",
-        "evidence_kind": "web_read_mutable_branch",
+        "url": "https://github.com/TakHemlata/SSL_Anti-spoofing/blob/4acaa61dcef5f7610f43aa4d0b29c4559b970cd2/LICENSE",
+        "evidence_kind": "local_clean_git_checkout_with_sha256",
         "reviewed_on": "2026-12-03",
-        "immutable_revision_verified": false,
+        "immutable_revision_verified": true,
         "requirements": [
           "Preserve upstream copyright and permission notice when redistributing code"
         ],
-        "checkpoint_license_covered": false
+        "checkpoint_license_covered": false,
+        "sha256": "e5ff6b23454767530b5ce87125140fe04b2cb834f29bb735b37275eaf6519fb9"
       }
     },
     {
       "name": "DPHuBERT",
       "url": "https://github.com/pyf98/DPHuBERT",
-      "revision": null,
-      "license_review": "pending",
+      "revision": "c18093fe4b56a0027a80bf9b9b1a23f932cbf14c",
+      "license_review": "root_notice_verified_dependency_notices_pending",
       "observed_license": {
         "spdx": "MIT",
-        "url": "https://github.com/pyf98/DPHuBERT/blob/master/LICENSE",
-        "evidence_kind": "web_read_mutable_branch",
+        "url": "https://github.com/pyf98/DPHuBERT/blob/c18093fe4b56a0027a80bf9b9b1a23f932cbf14c/LICENSE",
+        "evidence_kind": "local_clean_git_checkout_with_sha256",
         "reviewed_on": "2026-12-03",
-        "immutable_revision_verified": false,
+        "immutable_revision_verified": true,
         "requirements": [
           "Preserve upstream copyright and permission notice when redistributing code"
         ],
-        "checkpoint_license_covered": false
+        "checkpoint_license_covered": false,
+        "sha256": "95ec7ebbdd1286f197fb41bbe45c06064c3e5afd778ad30a6acadf7a371c9ab9"
       }
     },
     {
