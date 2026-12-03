@@ -1,0 +1,35 @@
+{
+  "status": "pending_remote_verification",
+  "sources": [
+    {
+      "name": "SSL_Anti-spoofing",
+      "url": "https://github.com/TakHemlata/SSL_Anti-spoofing",
+      "revision": null,
+      "license_review": "pending"
+    },
+    {
+      "name": "DPHuBERT",
+      "url": "https://github.com/pyf98/DPHuBERT",
+      "revision": null,
+      "license_review": "pending"
+    },
+    {
+      "name": "ASVspoof2021",
+      "url": "https://github.com/asvspoof-challenge/2021",
+      "revision": null,
+      "license_review": "pending"
+    },
+    {
+      "name": "Taylor_pruning",
+      "url": "https://github.com/NVlabs/Taylor_pruning",
+      "revision": null,
+      "license_review": "pending"
+    },
+    {
+      "name": "FisherPruning",
+      "url": "https://github.com/jshilong/FisherPruning",
+      "revision": null,
+      "license_review": "pending"
+    }
+  ]
+}

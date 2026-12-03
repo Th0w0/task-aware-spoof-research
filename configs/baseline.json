@@ -1,0 +1,30 @@
+{
+  "paper_reported": {
+    "ssl": "XLS-R-0.3B",
+    "backend": "AASIST",
+    "representative_layers": [
+      5,
+      14,
+      24
+    ],
+    "joint_steps": 50000,
+    "sparsity_warmup_steps": 5000,
+    "model_lr": 0.0002,
+    "auxiliary_lr": 0.02,
+    "further_distillation_steps": 25000,
+    "target_sparsities": [
+      0.6,
+      0.75,
+      0.9
+    ]
+  },
+  "sparsity_definition": "1 - remaining_params / original_params",
+  "implementation_ready": false,
+  "unresolved": {
+    "loss": "Confirm exact Task-Aware distillation/task losses",
+    "prior_coefficient": "Not established",
+    "recovery_epochs": "Paper says a few epochs",
+    "parameter_scope": "Establish SSL-only versus whole-detector accounting",
+    "xlsr_conversion": "Audit importer version, 1024-dim XLS-R mapping and feature parity"
+  }
+}
