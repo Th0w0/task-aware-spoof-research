@@ -10,6 +10,7 @@ dependencies = []
 
 [project.scripts]
 task-aware = "task_aware.audit:main"
+task-aware-sources = "task_aware.sources:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
