@@ -22,7 +22,19 @@ def export_checked(model, config, model_factory, examples, output, *, rtol, atol
 
     if not all(math.isfinite(value) and value >= 0 for value in (rtol, atol)):
         raise ValueError('Parity tolerances must be finite and nonnegative')
-    reference = deepcopy(model).eval()
+    parameter = next(model.parameters())
+
+    def reconstruct(settings, state):
+        # Old weight_norm modules contain non-leaf tensors and cannot reliably
+        # be deep-copied. Rebuild from the upstream factory and strict state.
+        # Construction must not advance the caller's CPU RNG.
+        with torch.random.fork_rng(devices=[]):
+            rebuilt = model_factory(**deepcopy(settings))
+        rebuilt.to(device=parameter.device, dtype=parameter.dtype)
+        rebuilt.load_state_dict(state, strict=True)
+        return rebuilt.eval()
+
+    reference = reconstruct(config, model.state_dict())
     # Compile deterministic soft masks before pruning a copy of the same state.
     # Do not replace nonzero masks by ones.
     batches = iter(examples)
@@ -32,8 +44,9 @@ def export_checked(model, config, model_factory, examples, output, *, rtol, atol
         raise ValueError('Export requires at least one verification batch') from error
     with torch.inference_mode():
         reference(first)
-    pruned = deepcopy(reference)
-    conv, attention, feed_forward, heads, remaining_heads, widths = pruned.prune()
+    pruned = reconstruct(config, reference.state_dict())
+    with torch.no_grad():
+        conv, attention, feed_forward, heads, remaining_heads, widths = pruned.prune()
     exported_config = deepcopy(config)
     exported_config.update(
         extractor_conv_layer_config=conv,
@@ -51,11 +64,7 @@ def export_checked(model, config, model_factory, examples, output, *, rtol, atol
     else:
         exported_config['encoder_num_heads'] = heads
     # Upstream prune mutates tensor shapes; rebuild to refresh shape attributes.
-    restored = model_factory(**exported_config)
-    parameter = next(reference.parameters())
-    restored.to(device=parameter.device, dtype=parameter.dtype)
-    restored.load_state_dict(pruned.state_dict(), strict=True)
-    restored.eval()
+    restored = reconstruct(exported_config, pruned.state_dict())
 
     count = 0
     max_error = 0.0
