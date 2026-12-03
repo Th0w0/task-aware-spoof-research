@@ -21,10 +21,12 @@
   "sparsity_definition": "1 - remaining_params / original_params",
   "implementation_ready": false,
   "unresolved": {
-    "loss": "Confirm exact Task-Aware distillation/task losses",
+    "loss": "Paper v2 allows MSE or cosine distance; exact selected loss and weighting not supplied",
     "prior_coefficient": "Not established",
     "recovery_epochs": "Paper says a few epochs",
     "parameter_scope": "Establish SSL-only versus whole-detector accounting",
-    "xlsr_conversion": "Audit importer version, 1024-dim XLS-R mapping and feature parity"
+    "xlsr_conversion": "Audit importer version, 1024-dim XLS-R mapping and feature parity",
+    "cnn_export": "Pinned DPHuBERT LayerNorm CNN pruning fails masked/export parity on reduced random model; numerical equivalence unresolved",
+    "model_runtime": "Python 3.10 / Torch 2.1.1 CPU verified for original loaders and reduced DPHuBERT; Fairseq import blocked by missing hydra; full XLS-R unverified"
   }
 }
