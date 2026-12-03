@@ -5,13 +5,35 @@
       "name": "SSL_Anti-spoofing",
       "url": "https://github.com/TakHemlata/SSL_Anti-spoofing",
       "revision": null,
-      "license_review": "pending"
+      "license_review": "pending",
+      "observed_license": {
+        "spdx": "MIT",
+        "url": "https://github.com/TakHemlata/SSL_Anti-spoofing/blob/main/LICENSE",
+        "evidence_kind": "web_read_mutable_branch",
+        "reviewed_on": "2026-12-03",
+        "immutable_revision_verified": false,
+        "requirements": [
+          "Preserve upstream copyright and permission notice when redistributing code"
+        ],
+        "checkpoint_license_covered": false
+      }
     },
     {
       "name": "DPHuBERT",
       "url": "https://github.com/pyf98/DPHuBERT",
       "revision": null,
-      "license_review": "pending"
+      "license_review": "pending",
+      "observed_license": {
+        "spdx": "MIT",
+        "url": "https://github.com/pyf98/DPHuBERT/blob/master/LICENSE",
+        "evidence_kind": "web_read_mutable_branch",
+        "reviewed_on": "2026-12-03",
+        "immutable_revision_verified": false,
+        "requirements": [
+          "Preserve upstream copyright and permission notice when redistributing code"
+        ],
+        "checkpoint_license_covered": false
+      }
     },
     {
       "name": "ASVspoof2021",
