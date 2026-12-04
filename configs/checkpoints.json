@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "checkpoints": [
+    {
+      "name": "XLS-R-0.3B",
+      "filename": "xlsr2_300m.pt",
+      "role": "pretrained_initial_ssl_not_task_finetuned",
+      "url": "https://dl.fbaipublicfiles.com/fairseq/wav2vec/xlsr2_300m.pt",
+      "source_reference": "https://github.com/facebookresearch/fairseq/tree/main/examples/wav2vec/xlsr",
+      "size_bytes": 3808868242,
+      "sha256": "b08927597f2c9eb2ebd7dcc3ac78ee4b5f6021cbac4b3a6c5a9deec445d80ed9",
+      "hash_evidence": "measured_after_complete_official_https_download_not_publisher_signed_checksum",
+      "license_review": "pending",
+      "redistribution_allowed": false
+    }
+  ]
+}

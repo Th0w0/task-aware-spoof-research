@@ -25,8 +25,60 @@
     "prior_coefficient": "Not established",
     "recovery_epochs": "Paper says a few epochs",
     "parameter_scope": "Establish SSL-only versus whole-detector accounting",
-    "xlsr_conversion": "Audit importer version, 1024-dim XLS-R mapping and feature parity",
-    "cnn_export": "Use pinned DPHuBERT pruning; masked/pruned drift is diagnostic, strict reconstruction and disk reload are required; full XLS-R validation pending",
-    "model_runtime": "Python 3.10 / Torch 2.1.1 CPU verified for original loaders and reduced DPHuBERT; Fairseq import blocked by missing hydra; full XLS-R unverified"
+    "xlsr_conversion": "Official XLS-R Fairseq->TorchAudio->DPHuBERT strict weights, all24-layer features and saved reload verified on synthetic original-loader audio; authentic LA/DF sample integration pending (sample-only data scope)",
+    "cnn_export": "Pinned DPHuBERT physical pruning verified on full24-layer pretrained XLS-R with diagnostic CNN/head/FFN masks: exact upstream state and disk reload; learned Task-Aware pruning and real-sample quality remain pending",
+    "model_runtime": "Isolated Python3.10/Torch2.1.1 CPU runtime completes original XLS-R+AASIST trainer smoke; authentic LA/DF sample IO and GPU training runtime unverified"
+  },
+  "verification": {
+    "checkpoint_manifest": "configs/checkpoints.json",
+    "scope": "real pretrained model with synthetic original-loader audio; no scientific EER",
+    "conversion": {
+      "rtol": 0.0002,
+      "atol": 0.001,
+      "fairseq_to_torchaudio_final_max_error": 2.473592758178711e-06,
+      "torchaudio_to_dphubert_all_layers_checked": 24,
+      "dphubert_vs_fairseq_final_max_error": 0.0,
+      "fp64_transformer_control_max_error": 3.760880495917718e-15,
+      "fp64_control_note": "same projected input; exact GELU without the pinned Fairseq forced FP32 cast; diagnostic only"
+    },
+    "original_trainer_smoke": {
+      "train_samples": 2,
+      "dev_samples": 2,
+      "epochs": 1,
+      "completed": true,
+      "strict_reload": true,
+      "reload_exact": true,
+      "original_scoring_function": true,
+      "score_rows": 2
+    },
+    "runtime": {
+      "device": "cpu",
+      "torch": "2.1.1+cu121",
+      "torchaudio": "2.1.1+cu121",
+      "numpy": "1.23.5",
+      "hydra-core": "1.0.7",
+      "omegaconf": "2.0.6",
+      "antlr4-python3-runtime": "4.8",
+      "bitarray": "2.9.3",
+      "sacrebleu": "2.4.3",
+      "librosa": "0.11.0",
+      "tensorboardX": "2.6.5"
+    },
+    "physical_export": {
+      "full_24_layer_pretrained_xlsr": true,
+      "upstream_state_exact": true,
+      "serialization_verified": true,
+      "gate_pattern": "diagnostic only, not learned Task-Aware masks",
+      "rtol": 0.0002,
+      "atol": 0.001,
+      "masked_pruned_max_abs_error_diagnostic": 0.6265181303024292
+    },
+    "projection_handoff": {
+      "layer2layer": true,
+      "predlayer": true,
+      "upstream_artifact_exact": true,
+      "original_distill_module_step": true,
+      "scope": "reduced diagnostic model; explicit MSE-only test does not select production loss"
+    }
   }
 }
