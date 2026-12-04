@@ -26,7 +26,7 @@
     "recovery_epochs": "Paper says a few epochs",
     "parameter_scope": "Establish SSL-only versus whole-detector accounting",
     "xlsr_conversion": "Audit importer version, 1024-dim XLS-R mapping and feature parity",
-    "cnn_export": "Pinned DPHuBERT LayerNorm CNN pruning fails masked/export parity on reduced random model; numerical equivalence unresolved",
+    "cnn_export": "Use pinned DPHuBERT pruning; masked/pruned drift is diagnostic, strict reconstruction and disk reload are required; full XLS-R validation pending",
     "model_runtime": "Python 3.10 / Torch 2.1.1 CPU verified for original loaders and reduced DPHuBERT; Fairseq import blocked by missing hydra; full XLS-R unverified"
   }
 }
