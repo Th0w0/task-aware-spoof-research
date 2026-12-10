@@ -11,6 +11,10 @@ dependencies = []
 [project.scripts]
 task-aware = "task_aware.audit:main"
 task-aware-sources = "task_aware.sources:main"
+task-aware-distill = "task_aware.training:main"
+task-aware-movement = "task_aware.movement:main"
+task-aware-detector = "task_aware.detector:main"
+task-aware-eer = "task_aware.evaluation:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "operation": "score",
+  "purpose": "diagnostic",
+  "upstream_root": null,
+  "source_lock": "sources.lock.json",
+  "output": null,
+  "device": null,
+  "seed": null,
+  "sample_only": true,
+  "frontend": null,
+  "backend": null,
+  "model": {
+    "path": null,
+    "sha256": null,
+    "role": "recovered_detector",
+    "purpose": null
+  },
+  "optimization": null,
+  "data": {
+    "train": null,
+    "validation": null,
+    "loader": null,
+    "score": {
+      "name": "LA_eval",
+      "track": "LA",
+      "phase": "eval",
+      "protocol": null,
+      "root": null,
+      "preprocessing": "eval",
+      "rawboost": null,
+      "sample_ids": null
+    }
+  },
+  "resume_checkpoint": null
+}

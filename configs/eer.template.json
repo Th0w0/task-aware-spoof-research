@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "purpose": "diagnostic",
+  "upstream_root": null,
+  "source_lock": "sources.lock.json",
+  "scores": null,
+  "keys": null,
+  "key_format": "19LA_5col",
+  "track": "LA",
+  "phase": null,
+  "output": null
+}

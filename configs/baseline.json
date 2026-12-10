@@ -22,12 +22,17 @@
   "implementation_ready": false,
   "unresolved": {
     "loss": "Paper v2 allows MSE or cosine distance; exact selected loss and weighting not supplied",
-    "prior_coefficient": "Not established",
+    "prior_coefficient": "lambda_p is in paper Eq5 but its numerical value is not supplied; explicit required argument, no default",
     "recovery_epochs": "Paper says a few epochs",
     "parameter_scope": "Establish SSL-only versus whole-detector accounting",
     "xlsr_conversion": "Official XLS-R Fairseq->TorchAudio->DPHuBERT strict weights, all24-layer features and saved reload verified on synthetic original-loader audio; authentic LA/DF sample integration pending (sample-only data scope)",
     "cnn_export": "Pinned DPHuBERT physical pruning verified on full24-layer pretrained XLS-R with diagnostic CNN/head/FFN masks: exact upstream state and disk reload; learned Task-Aware pruning and real-sample quality remain pending",
-    "model_runtime": "Isolated Python3.10/Torch2.1.1 CPU runtime completes original XLS-R+AASIST trainer smoke; authentic LA/DF sample IO and GPU training runtime unverified"
+    "model_runtime": "Isolated Python3.10/Torch2.1.1 CPU runtime completes original XLS-R+AASIST trainer smoke; authentic LA/DF sample IO and GPU training runtime unverified",
+    "prior_epsilon": "epsilon in w_j=1/(S_j+epsilon) is not numerically specified; explicit positive argument; not the HardConcrete sampling epsilon",
+    "prior_gate_estimator": "Paper does not resolve relaxed same-forward mask versus P(z>0); code requires explicit forward_mask or retention_probability",
+    "movement_unit_membership": "Exact theta_j membership for CNN/head/FFN, bias/downstream weights and overlaps must be recorded before computing checkpoint movement scores",
+    "projection_policy": "Sharing of alignment projections across layers is not specified; explicit caller construction required",
+    "data_mixture": "Dataset identities are specified, but per-dataset sampling ratios and joint/further-distillation preprocessing choices are not fully specified"
   },
   "verification": {
     "checkpoint_manifest": "configs/checkpoints.json",
@@ -79,6 +84,46 @@
       "upstream_artifact_exact": true,
       "original_distill_module_step": true,
       "scope": "reduced diagnostic model; explicit MSE-only test does not select production loss"
+    },
+    "synthetic_pipeline": {
+      "device": "cpu",
+      "random_model_layers": 24,
+      "random_model_embed_dim": 16,
+      "synthetic_audio_samples": 4,
+      "movement_gate_groups": 55,
+      "gate_estimators": [
+        "retention_probability",
+        "forward_mask"
+      ],
+      "joint_gradient_components": [
+        "student",
+        "projection",
+        "gates",
+        "lagrange"
+      ],
+      "physical_parameters_before": 55896,
+      "physical_parameters_after": 29392,
+      "pruning_masks": "controlled diagnostic intervention, not learned scientific masks",
+      "physical_serialization_verified": true,
+      "native_epoch_resume": "exact model/optimizer/scheduler/RNG; num_workers=0, shuffle=false; mid-epoch native resume rejected",
+      "recovery_resume": "exact actual next-epoch continuation, including optimizer/RNG/best-dev selection",
+      "score_tracks": [
+        "LA",
+        "DF"
+      ],
+      "scope": "technical integration on synthetic audio only"
     }
+  },
+  "task_aware_objective": {
+    "paper": "https://arxiv.org/html/2610.05264v2#S3.SS3",
+    "movement_score": "S_j = sum(abs(theta_j_ft - theta_j_initial))",
+    "inverse_weight": "w_j = 1 / (S_j + prior_epsilon)",
+    "penalty": "sum_j(w_j * retention_j)",
+    "total_loss": "distillation_loss + prior_coefficient * movement_penalty + sparsity_constraint_loss",
+    "distillation_layer_reduction": "Paper Eq1 sums layer losses; upstream stacked DistillLoss averages across layers. LayerwiseDistillLoss requires explicit sum (Eq1) or mean (upstream diagnostic convention).",
+    "implementation": "task_aware.distillation.with_movement_prior(original_DistillModule)",
+    "score_input": "Movement arithmetic implemented from an explicit tensor-region manifest; diagnostic CNN/head/FFN manifest exercised on a controlled random checkpoint pair",
+    "validation_scope": "CPU synthetic end-to-end run: movement, joint KD/prior/constraint gradients, physical removal/export, further KD, original AASIST recovery/scoring and original LA/DF EER; not scientific reproduction",
+    "production_entrypoint_connected": true
   }
 }

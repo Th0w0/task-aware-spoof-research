@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "stage": "further_distilled",
+  "purpose": "diagnostic",
+  "upstream_root": null,
+  "source_lock": "sources.lock.json",
+  "output_dir": null,
+  "seed": null,
+  "teacher": {
+    "path": null,
+    "sha256": null,
+    "role": "task_finetuned_teacher",
+    "purpose": null
+  },
+  "student": {
+    "path": null,
+    "sha256": null,
+    "role": "physically_pruned",
+    "purpose": null
+  },
+  "distillation": {
+    "layers": [
+      5,
+      14,
+      24
+    ],
+    "mode": "layer2layer",
+    "projection_groups": null,
+    "projection_init": null,
+    "layer_reduction": "sum",
+    "loss_weights": {
+      "l2": null,
+      "l1": null,
+      "cos": null,
+      "cos_type": null
+    }
+  },
+  "pruning_units": [],
+  "prior": null,
+  "optimization": {
+    "learning_rate": 0.0002,
+    "weight_decay": null,
+    "warmup_updates": null,
+    "max_updates": 25000,
+    "reg_learning_rate": null,
+    "target_sparsity": null,
+    "sparsity_warmup_updates": null
+  },
+  "data": {
+    "train": [
+      {
+        "name": "19LA_train",
+        "track": "LA",
+        "phase": "train",
+        "protocol": null,
+        "root": null,
+        "preprocessing": "train_rawboost",
+        "rawboost": "upstream_defaults",
+        "sample_ids": null
+      }
+    ],
+    "validation": [
+      {
+        "name": "19LA_dev",
+        "track": "LA",
+        "phase": "dev",
+        "protocol": null,
+        "root": null,
+        "preprocessing": "eval",
+        "rawboost": null,
+        "sample_ids": null
+      }
+    ],
+    "mixture": null,
+    "sample_only": true,
+    "loader": {
+      "batch_size": null,
+      "shuffle": null,
+      "drop_last": null,
+      "num_workers": null,
+      "pin_memory": null
+    }
+  },
+  "trainer": {
+    "accelerator": null,
+    "devices": 1,
+    "precision": null,
+    "accumulate_grad_batches": null,
+    "gradient_clip_val": null,
+    "log_every_n_steps": null,
+    "deterministic": null
+  },
+  "resume_checkpoint": null,
+  "parameter_scope": null
+}

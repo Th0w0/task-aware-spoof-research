@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "purpose": "diagnostic",
+  "initial": {
+    "path": null,
+    "sha256": null,
+    "role": "initial_pretrained",
+    "purpose": null
+  },
+  "task_finetuned": {
+    "path": null,
+    "sha256": null,
+    "role": "task_finetuned_teacher",
+    "purpose": null
+  },
+  "manifest": null,
+  "manifest_sha256": null,
+  "output": null
+}

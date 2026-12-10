@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "operation": "recover",
+  "purpose": "diagnostic",
+  "upstream_root": null,
+  "source_lock": "sources.lock.json",
+  "output": null,
+  "device": null,
+  "seed": null,
+  "sample_only": true,
+  "frontend": {
+    "path": null,
+    "sha256": null,
+    "role": "further_distilled",
+    "purpose": null
+  },
+  "backend": {
+    "path": null,
+    "sha256": null,
+    "role": "task_finetuned_teacher",
+    "purpose": null
+  },
+  "model": null,
+  "optimization": {
+    "learning_rate": null,
+    "weight_decay": null,
+    "epochs": null,
+    "loss": null,
+    "selection_policy": null
+  },
+  "data": {
+    "train": {
+      "name": "19LA_train",
+      "track": "LA",
+      "phase": "train",
+      "protocol": null,
+      "root": null,
+      "preprocessing": "train_rawboost",
+      "rawboost": "upstream_defaults",
+      "sample_ids": null
+    },
+    "validation": {
+      "name": "19LA_dev",
+      "track": "LA",
+      "phase": "dev",
+      "protocol": null,
+      "root": null,
+      "preprocessing": "train_rawboost",
+      "rawboost": "upstream_defaults",
+      "sample_ids": null
+    },
+    "score": null,
+    "loader": {
+      "batch_size": null,
+      "num_workers": null,
+      "shuffle": null,
+      "drop_last": null,
+      "pin_memory": null
+    }
+  },
+  "resume_checkpoint": null
+}
