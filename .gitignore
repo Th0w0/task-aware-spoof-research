@@ -16,4 +16,5 @@ runs/
 *.flac
 *.mp3
 *.md
+!/README.md
 *.log
