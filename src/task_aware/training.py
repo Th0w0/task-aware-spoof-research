@@ -281,26 +281,15 @@ def _save_artifact(output, artifact):
             temporary.unlink(missing_ok=True)
 
 
-def train(config, *, base, export=None):
-    """Explicit execution only; caller must resolve every required field first."""
-    pending = validate_config(config)
-    if pending:
-        raise ValueError('Unresolved settings: ' + ', '.join(pending))
-    project = Path(__file__).resolve().parents[2]
-    output = _path(base, config['output_dir'])
-    if output.is_relative_to(project):
-        raise ValueError('Training outputs/checkpoint bytes must remain outside the code repository')
-    import torch
-    import pytorch_lightning as pl
-    from pytorch_lightning.callbacks import Callback, ModelCheckpoint
-    from task_aware.data import build_dataloader
-    from task_aware.distillation import LayerwiseDistillLoss, with_movement_prior
-    from task_aware.lifecycle import prepare_distillation, _rng_state, _restore_rng, _topology, _finite
+def build_distillation(config, *, base, original, models):
+    """Assemble the same upstream teacher/student/loss for training and probes.
 
-    upstream_root = _path(base, config['upstream_root'])
-    source_lock = _path(base, config['source_lock'])
-    original, models, data_utils = load_upstreams(upstream_root, source_lock)
-    pl.seed_everything(config['seed'], workers=True)
+    Caller validates configuration and pinned imports first. No optimizer,
+    Trainer loop, audio read or model update is performed here.
+    """
+    import torch
+    from task_aware.distillation import LayerwiseDistillLoss, with_movement_prior
+    from task_aware.lifecycle import prepare_distillation
     teacher_artifact = _load_checkpoint(config['teacher'], base)
     student_artifact = _load_checkpoint(config['student'], base)
     teacher = models.wav2vec2_model(**teacher_artifact['config'])
@@ -383,20 +372,52 @@ def train(config, *, base, export=None):
         kwargs['distill_loss'] = LayerwiseDistillLoss(criterion, reduction=distill['layer_reduction'])
         module = original.DistillModule(**kwargs)
     prepare_distillation(module)
-    parser_source = upstream_root / 'SSL_Anti-spoofing/main_SSL_LA.py'
-    loaders = {}
-    for split in ('train', 'validation'):
-        specifications = deepcopy(config['data'][split])
-        for spec in specifications:
-            spec['protocol'] = str(_path(base, spec['protocol']))
-            spec['root'] = str(_path(base, spec['root']))
-            if config['data']['sample_only'] and not spec['sample_ids']:
-                raise ValueError('Sample-only execution requires explicit sample_ids')
-        settings = dict(config['data']['loader'])
-        if split == 'validation':
-            settings.update(shuffle=False, drop_last=False)
-        loaders[split] = build_dataloader(data_utils, specifications, parser_source=parser_source,
-            mixture=config['data']['mixture'], **settings)
+    return module, student_config
+
+
+def build_stage_loader(config, *, base, data_utils, split):
+    """Build one original-data loader without constructing the other split."""
+    from task_aware.data import build_dataloader
+    specifications = deepcopy(config['data'][split])
+    for spec in specifications:
+        spec['protocol'] = str(_path(base, spec['protocol']))
+        spec['root'] = str(_path(base, spec['root']))
+        if config['data']['sample_only'] and not spec['sample_ids']:
+            raise ValueError('Sample-only execution requires explicit sample_ids')
+    settings = dict(config['data']['loader'])
+    if split == 'validation':
+        settings.update(shuffle=False, drop_last=False)
+    parser_source = _path(base, config['upstream_root']) / 'SSL_Anti-spoofing/main_SSL_LA.py'
+    return build_dataloader(data_utils, specifications, parser_source=parser_source,
+                            mixture=config['data']['mixture'], **settings)
+
+
+def train(config, *, base, export=None):
+    """Explicit execution only; caller must resolve every required field first."""
+    pending = validate_config(config)
+    if pending:
+        raise ValueError('Unresolved settings: ' + ', '.join(pending))
+    project = Path(__file__).resolve().parents[2]
+    output = _path(base, config['output_dir'])
+    if output.is_relative_to(project):
+        raise ValueError('Training outputs/checkpoint bytes must remain outside the code repository')
+    import torch
+    import pytorch_lightning as pl
+    from pytorch_lightning.callbacks import Callback, ModelCheckpoint
+    from task_aware.lifecycle import _rng_state, _restore_rng, _topology, _finite
+
+    upstream_root = _path(base, config['upstream_root'])
+    source_lock = _path(base, config['source_lock'])
+    original, models, data_utils = load_upstreams(upstream_root, source_lock)
+    pl.seed_everything(config['seed'], workers=True)
+    module, student_config = build_distillation(config, base=base, original=original, models=models)
+    student = module.student_model
+    projections = module.distill_linear_projs
+    joint = config['stage'] == 'joint_pruning'
+    distill = config['distillation']
+    opt = config['optimization']
+    loaders = {split: build_stage_loader(config, base=base, data_utils=data_utils, split=split)
+               for split in ('train', 'validation')}
     metadata_config = deepcopy(config)
     for key in ('output_dir', 'resume_checkpoint'):
         del metadata_config[key]

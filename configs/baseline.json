@@ -21,8 +21,8 @@
   "sparsity_definition": "1 - remaining_params / original_params",
   "implementation_ready": false,
   "unresolved": {
-    "loss": "Paper v2 allows MSE or cosine distance; exact selected loss and weighting not supplied",
-    "prior_coefficient": "lambda_p is in paper Eq5 but its numerical value is not supplied; explicit required argument, no default",
+    "loss": "User selected pinned DPHuBERT baseline: l2=0, l1=1, cos=1, cos_type=raw for joint and further distillation; a declared implementation choice, not verified Task-Aware author setting",
+    "prior_coefficient": "User selected one-time shared-gate gradient calibration, then fixed lambda_p; requires actual movement scores, chosen epsilon, explicit rho and representative probe batches; no numeric author value inferred",
     "recovery_epochs": "Paper says a few epochs",
     "parameter_scope": "Establish SSL-only versus whole-detector accounting",
     "xlsr_conversion": "Official XLS-R Fairseq->TorchAudio->DPHuBERT strict weights, all24-layer features and saved reload verified on synthetic original-loader audio; authentic LA/DF sample integration pending (sample-only data scope)",
@@ -124,6 +124,25 @@
     "implementation": "task_aware.distillation.with_movement_prior(original_DistillModule)",
     "score_input": "Movement arithmetic implemented from an explicit tensor-region manifest; diagnostic CNN/head/FFN manifest exercised on a controlled random checkpoint pair",
     "validation_scope": "CPU synthetic end-to-end run: movement, joint KD/prior/constraint gradients, physical removal/export, further KD, original AASIST recovery/scoring and original LA/DF EER; not scientific reproduction",
-    "production_entrypoint_connected": true
+    "production_entrypoint_connected": true,
+    "selected_kd_loss": {
+      "l2": 0.0,
+      "l1": 1.0,
+      "cos": 1.0,
+      "cos_type": "raw",
+      "layer_reduction": "sum",
+      "decision": "user selected 2026-12-11; both joint and further stages"
+    },
+    "movement_hyperparameter_decision": "Choose epsilon after inspecting movement scores; calibrate fixed lambda_p once as rho * median_batch(||grad_log_alpha KD||_2 / ||grad_log_alpha raw prior||_2); rho and batch budget are explicit caller choices",
+    "coefficient_calibration": {
+      "implementation": "task_aware.calibration",
+      "entrypoint": "task-aware-calibrate",
+      "optimizer_steps": 0,
+      "lagrangian_included": false,
+      "coefficient_policy": "one-time proposal, fixed during later training",
+      "rho": "explicit required positive argument",
+      "epsilon": "explicit required; no default",
+      "validation": "CPU random reduced 24-layer synthetic original-loader audio; both gate estimators; exact state/RNG replay; fixed-coefficient Trainer continuation; not EER-optimal selection"
+    }
   }
 }

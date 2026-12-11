@@ -29,10 +29,10 @@
     "projection_init": null,
     "layer_reduction": "sum",
     "loss_weights": {
-      "l2": null,
-      "l1": null,
-      "cos": null,
-      "cos_type": null
+      "l2": 0.0,
+      "l1": 1.0,
+      "cos": 1.0,
+      "cos_type": "raw"
     }
   },
   "pruning_units": [],
@@ -71,10 +71,10 @@
         "sample_ids": null
       }
     ],
-    "mixture": null,
+    "mixture": "concat_proportional",
     "sample_only": true,
     "loader": {
-      "batch_size": null,
+      "batch_size": 39,
       "shuffle": null,
       "drop_last": null,
       "num_workers": null,
@@ -85,7 +85,7 @@
     "accelerator": null,
     "devices": 1,
     "precision": null,
-    "accumulate_grad_batches": null,
+    "accumulate_grad_batches": 1,
     "gradient_clip_val": null,
     "log_every_n_steps": null,
     "deterministic": null

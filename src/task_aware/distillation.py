@@ -168,8 +168,12 @@ def with_movement_prior(distill_module_class):
                 self.student_model, scores=movement_scores, coefficient=prior_coefficient,
                 epsilon=prior_epsilon, gate_estimator=gate_estimator)
             self._base_total_key = None
+            self._calibration_metrics = None
 
         def log_dict(self, dictionary, *args, **kwargs):
+            if self._calibration_metrics is not None:
+                self._calibration_metrics.update(dictionary)
+                return
             # Original _step logs its base total. Suppress only that metric while
             # it runs; logging both totals would double-count validation means.
             if self._base_total_key is not None:
@@ -177,6 +181,25 @@ def with_movement_prior(distill_module_class):
                               if key != self._base_total_key}
             if dictionary:
                 return super().log_dict(dictionary, *args, **kwargs)
+
+        def calibration_terms(self, batch, batch_idx):
+            """Return original KD and raw movement from ONE student forward.
+
+            Original _step exposes differentiable loss tensors through its log
+            dictionary. Capture them without a Trainer/logging side effect;
+            do not reconstruct KD or resample HardConcrete masks for the prior.
+            The Lagrangian is deliberately excluded from these two terms.
+            """
+            if (self._calibration_metrics is not None or self._base_total_key is not None
+                    or self._trainer is not None):
+                raise ValueError('Calibration requires an unattached, idle module')
+            self._calibration_metrics = {}
+            try:
+                self._step(batch, batch_idx, 'calibration')
+                return (self._calibration_metrics['calibration_loss_distill'],
+                        self._calibration_metrics['calibration_loss_movement'])
+            finally:
+                self._calibration_metrics = None
 
         def _step(self, batch, batch_idx, mode):
             if self._base_total_key is not None:
@@ -208,9 +231,9 @@ def with_movement_prior(distill_module_class):
                 for handle in handles:
                     handle.remove()
                 self._base_total_key = None
-            super().log_dict({f'{mode}_loss': loss,
-                              f'{mode}_loss_movement': penalty,
-                              f'{mode}_loss_movement_weighted': weighted_prior})
+            self.log_dict({f'{mode}_loss': loss,
+                           f'{mode}_loss_movement': penalty,
+                           f'{mode}_loss_movement_weighted': weighted_prior})
             return loss
 
     return TaskAwareDistillModule
