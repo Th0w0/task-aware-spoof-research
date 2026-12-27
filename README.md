@@ -256,3 +256,136 @@ Không có training result khoa học nào được suy ra từ smoke test audio
 | `task-aware-eer` | `python -m task_aware.evaluation` |
 
 Dùng `--help` để xem arguments. [`baseline.json`](configs/baseline.json) là hồ sơ paper/audit ban đầu, không phải run config; các unresolved flags trong đó và source lock không phải báo cáo tự động về mức hoàn thiện mới nhất. Đối chiếu README này, stage templates và implementation khi chuẩn bị run.
+
+
+## 8. Lưu và lặp lại thí nghiệm weight diagnostics sau fine-tune
+
+Bộ script `scripts/weight_diagnostics/` lưu cách đo, control, manifest và cách sinh
+báo cáo cho checkpoint bất kỳ. Output luôn nằm **ngoài repo**, trong một thư mục
+mới; không ghi đè pilot cũ, không sửa checkpoint hay job training. Mỗi run lưu
+SHA-256 của initial/tuned, code đo, input audio và manifest cùng nhãn run.
+Các kết luận số của pilot không được gắn cứng vào báo cáo checkpoint mới.
+
+### 8.1. Các phép đo được lưu
+
+| TN | Đo gì | Cách đọc và giới hạn |
+|---|---|---|
+| 1 | Số tham số, scale `mean(abs(W_init))`, P95/P05, Spearman theo layer/family | Scale khác nhau chưa tự chứng minh importance sai; P95/P05 không phải CI |
+| 2 | Raw `sum(abs(delta))`, mean `raw/N`, relative `raw/L1(W_init)`; top/bottom overlap; membership | Mean chỉ bỏ cardinality; N bằng nhau thì ranking raw/mean giống nhau; overlap thấp không xác nhận bên nào tốt |
+| 3 | Nhân V và bias V với c, chia output columns cho c ở CẢ hai checkpoint | Giữ contribution của head, nhưng raw movement có thể đổi; thử bất biến, không phải bằng chứng EER |
+| 4 | Zero từng head và 24 FFN neuron; so score với ảnh hưởng trên audio riêng | `H=E(abs(loss_after-loss_base))` là ảnh hưởng không xét dấu, khác utility có dấu |
+| 5 | Cắt cùng số unit theo raw/relative/Taylor/Fisher/energy; random 3 seeds | So CE/EER, paired speaker-bootstrap 95% CI; chưa phải full joint KD/recovery |
+| 6 | Rollback 12 FFN neuron về pretrained so với zero contribution | Tách adaptation khỏi current utility; hiệu ứng nhỏ cần đọc cùng numerical control |
+| 7 | Norm ratio, net shrinkage fraction, cosine delta/initial, contribution energy | Co norm có thể làm movement lớn; chưa quy được nguyên nhân cho weight decay |
+
+Membership thăm dò được ghi trong `checkpoint.json`: conv weight output row+bias;
+FFN fc1 row+bias+fc2 column; head Q/K/V rows+bias+out-projection columns. Loại shared
+output bias, normalization và downstream conv slices. Không tự coi đây là manifest
+chính thức của tác giả hoặc đổi prior trong pipeline production.
+
+**TN3 chi tiết.** Với `head=A(XV+bV)O`, đặt `V'=cV`, `bV'=cbV`, `O'=O/c`.
+Q/K không đổi, nên contribution giữ nguyên. Ví dụ scalar initial V/O=1/2,
+finetuned=1.1/2.2: output ở hai endpoint là 2x/2.42x, raw=0.3. Đổi c=10
+cho cả hai endpoint vẫn có output 2x/2.42x, nhưng raw=1.02. Script mặc định c=100,
+chọn head raw thấp nhất mỗi layer trước biến đổi, lưu score/rank trước và sau.
+Control số học dùng real weights + fixed synthetic attention, FP64, head 0 tại
+layer index 0/12/23; không gọi đây là audio/EER full-model test. Scale=100 là stress
+test có chủ đích, không phải mức chênh scale tự nhiên quan sát được.
+
+### 8.2. Runtime và chạy checkpoint-only (TN1–3)
+
+Dùng runtime Torch/Fairseq đã xác minh ở mục 3. Dependencies bổ sung cho diagnostics:
+
+```bash
+python -m pip install -r scripts/weight_diagnostics/requirements.txt
+```
+
+Ví dụ sau khi fine-tune hoàn tất, đứng ở repo. Các biến trỏ tới file local của bạn:
+
+```bash
+PYTHON="$HOME/miniforge3/envs/thowo/bin/python"
+INITIAL="$HOME/datasets/xlsr2_300m.pt"
+TRAINING_DIR="$HOME/thuhb/dense-finetune/models/model_LA_weighted_CCE_100_2_1e-06_full_dense"
+RUN_ROOT="$HOME/thuhb/weight-diagnostics-final-best"
+
+"$PYTHON" scripts/weight_diagnostics/run.py \
+  --initial "$INITIAL" \
+  --finetuned "$TRAINING_DIR/best.pth" \
+  --label final-best \
+  --output "$RUN_ROOT" \
+  --gauge-scale 100 \
+  --completed-training-state "$TRAINING_DIR/resume_state.json"
+```
+
+`--completed-training-state` từ chối chạy nếu `next_epoch < num_epochs`; đây là
+kiểm tra khi bạn chạy lệnh, **không phải scheduler tự chờ**. Bỏ flag này nếu chủ
+đích đo checkpoint trung gian. Để đo final-latest, dùng `latest.pth`, nhãn
+`final-latest` và thư mục output khác. Best là model được chọn bằng dev loss;
+latest là model ở epoch cuối; không gọi hai checkpoint này là một.
+
+Có thể thêm `--reference-units /path/to/early/best_units.csv` để so rank với pilot
+cũ; script align bằng family/layer/unit và từ chối membership không khớp.
+
+### 8.3. Chạy đầy đủ TN1–7 trên audio thật
+
+Dùng các đối số ở trên và thêm:
+
+```bash
+  --audio \
+  --trainer-root "$HOME/thuhb/dense-trainer/SSL_Anti-spoofing" \
+  --audio-root "$HOME/datasets/asvspoof2019/LA/ASVspoof2019_LA_dev" \
+  --device cuda \
+  --cuda-memory-fraction 0.035
+```
+
+Đây là phần nối thêm vào cùng lệnh `run.py`, không phải một shell command độc lập.
+`--device cpu` chạy hoàn toàn CPU. Chế độ CUDA vẫn tạo prefix/calibration trên CPU,
+chỉ đưa block cuối/backend lên GPU; fraction giới hạn PyTorch allocator, không bao
+gồm toàn bộ driver/context overhead. Không dừng hoặc sửa job GPU khác.
+
+Manifest `configs/weight_diagnostics.samples.json` lưu cố định public protocol IDs:
+48 calibration (24 bona fide + 4 mỗi attack A01–A06), 96 evaluation (48 bona fide +
+8 mỗi attack), speaker/ID không trùng; 24 FFN single units và 12 rollback units.
+Seed random masks=11/22/33. Cùng IDs/cohorts ở lần cuối để so với pilot, không chọn
+lại audio thuận lợi. Không commit audio, checkpoints hoặc tensor cache.
+
+Giữ nguyên loader/padding 64600 samples, 16 kHz, eval mode, không RawBoost. Audio
+pilot chỉ block 24 (index 23), **không phải sparsity toàn model**. Budgets head
+1/2/4/8 trên 16; FFN 204/409/1024/2048 trên 4096. Negative control bỏ raw CAO
+thay vì raw thấp. Cache kiểm tra checkpoint+initial+audio bytes+manifest+trainer
+fingerprints; logits suffix phải khớp native full-forward trước khi đo, rồi
+kiểm tra restore baseline sau sweep. Checkpoint thay đổi giữa các phase làm run
+thất bại để tránh so score và weights từ hai model khác nhau.
+
+### 8.4. Artifact và mẫu báo cáo
+
+- `run_config.json`, `status.json`: input, nhãn, trạng thái từng phase; chỉ
+  `status=complete` mới là run đầy đủ, lỗi có log riêng.
+- `checkpoint.json`, `units.csv`, `layers.csv`, `head_gauge.csv`: provenance,
+  thống kê và từng kết quả biến đổi scale.
+- `audio/protocol.json`, `scores.csv`, `interventions.json`: cách đo, score và
+  danh sách unit can thiệp. `predictions.npz`, `labels.npy`: logits theo audio.
+- `audio/summary.json/csv`: CE tính float64, H, delta CE có dấu, EER theo original
+  bona-fide logit; bootstrap paired theo 10 evaluation speakers, 5000 draws.
+- `audio/direction.json`, `direction_units.csv`, `verification.json`: shrinkage,
+  fingerprint, parity và null control. `experiments.png/svg`, `shrinkage.png/svg`
+  là hình standalone để so/export.
+- `REPORT.md`: giải thích từng TN, bảng số tự sinh, dấu của CI, giới hạn và phương
+  pháp thay thế. Mọi artifact này ở output ngoài repo.
+
+Báo cáo luôn phân biệt: (a) đổi ranking/biểu diễn, (b) dự báo ảnh hưởng khi bỏ unit,
+(c) CE/EER của full joint KD/recovery. Mean/relative chỉ sửa một phần giả thuyết;
+Taylor=`E(abs(dL/dz))`, empirical Fisher proxy=`0.5E((dL/dz)^2)` cần calibration có
+label; energy không cần label nhưng vẫn cần audio. Fisher proxy không phải Hessian
+chính xác. Có thể đề xuất residual movement sau loại co đều hoặc hybrid prior,
+nhưng phải đánh dấu **chưa kiểm định** nếu chưa ablate.
+
+Đọc kết quả cùng budget và family; xem cả kết quả chống lại hypothesis, random
+seeds và negative controls. Không đổi diễn giải H thành utility có ích. Không kết
+luận cải thiện EER nếu chỉ CE thay đổi. Dev từng dùng chọn checkpoint; 96 audio và
+10 speaker ít, CI chưa hiệu chỉnh multiple comparisons. Muốn xác nhận phương pháp
+thay thế cần full-split/OOD mới, nhiều seed, cùng KD/schedule/Params/FLOPs và cùng
+chính sách calibrate lambda. Pilot không tự thay đổi production importance prior.
+
+Bộ scripts hỗ trợ XLS-R 24 layers, embed 1024, 16 heads, FFN 4096 và original
+XLSR-AASIST. Không tự suy unit membership cho kiến trúc khác.

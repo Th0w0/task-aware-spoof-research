@@ -1,0 +1,1059 @@
+{
+  "schema_version": 1,
+  "dataset": "ASVspoof2019 LA dev",
+  "samples": {
+    "calibration": [
+      {
+        "speaker": "LA_0099",
+        "id": "LA_D_1056334",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0071",
+        "id": "LA_D_1094871",
+        "unused": "-",
+        "attack": "A05",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0076",
+        "id": "LA_D_1158837",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0076",
+        "id": "LA_D_1291101",
+        "unused": "-",
+        "attack": "A06",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0070",
+        "id": "LA_D_1319176",
+        "unused": "-",
+        "attack": "A03",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0076",
+        "id": "LA_D_1567126",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0073",
+        "id": "LA_D_1921825",
+        "unused": "-",
+        "attack": "A04",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0071",
+        "id": "LA_D_1935726",
+        "unused": "-",
+        "attack": "A04",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0076",
+        "id": "LA_D_2130196",
+        "unused": "-",
+        "attack": "A05",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0070",
+        "id": "LA_D_2248106",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0102",
+        "id": "LA_D_2556697",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0072",
+        "id": "LA_D_2570780",
+        "unused": "-",
+        "attack": "A01",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0072",
+        "id": "LA_D_2812544",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0072",
+        "id": "LA_D_3249552",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0070",
+        "id": "LA_D_3717777",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0073",
+        "id": "LA_D_3787464",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0076",
+        "id": "LA_D_3821359",
+        "unused": "-",
+        "attack": "A06",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0099",
+        "id": "LA_D_4131292",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0071",
+        "id": "LA_D_4260004",
+        "unused": "-",
+        "attack": "A03",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0108",
+        "id": "LA_D_4422512",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0101",
+        "id": "LA_D_4457189",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0073",
+        "id": "LA_D_4516804",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0070",
+        "id": "LA_D_4862428",
+        "unused": "-",
+        "attack": "A02",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0071",
+        "id": "LA_D_5082258",
+        "unused": "-",
+        "attack": "A04",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0072",
+        "id": "LA_D_5234713",
+        "unused": "-",
+        "attack": "A02",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0070",
+        "id": "LA_D_5589474",
+        "unused": "-",
+        "attack": "A03",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0104",
+        "id": "LA_D_6128469",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0073",
+        "id": "LA_D_6440445",
+        "unused": "-",
+        "attack": "A02",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0071",
+        "id": "LA_D_6503475",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0070",
+        "id": "LA_D_6570467",
+        "unused": "-",
+        "attack": "A06",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0076",
+        "id": "LA_D_6603047",
+        "unused": "-",
+        "attack": "A04",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0108",
+        "id": "LA_D_6642454",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0071",
+        "id": "LA_D_6741986",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0102",
+        "id": "LA_D_6756553",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0072",
+        "id": "LA_D_6963297",
+        "unused": "-",
+        "attack": "A01",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0076",
+        "id": "LA_D_7067028",
+        "unused": "-",
+        "attack": "A03",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0099",
+        "id": "LA_D_7713018",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0072",
+        "id": "LA_D_8110188",
+        "unused": "-",
+        "attack": "A05",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0073",
+        "id": "LA_D_8118074",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0073",
+        "id": "LA_D_8272979",
+        "unused": "-",
+        "attack": "A05",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0072",
+        "id": "LA_D_8284994",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0070",
+        "id": "LA_D_8468521",
+        "unused": "-",
+        "attack": "A06",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0073",
+        "id": "LA_D_9035942",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0071",
+        "id": "LA_D_9036703",
+        "unused": "-",
+        "attack": "A02",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0072",
+        "id": "LA_D_9172298",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0076",
+        "id": "LA_D_9183395",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0070",
+        "id": "LA_D_9762313",
+        "unused": "-",
+        "attack": "A01",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0070",
+        "id": "LA_D_9965466",
+        "unused": "-",
+        "attack": "A01",
+        "label": "spoof"
+      }
+    ],
+    "evaluation": [
+      {
+        "speaker": "LA_0069",
+        "id": "LA_D_1105538",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0078",
+        "id": "LA_D_1264788",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0074",
+        "id": "LA_D_1313431",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0075",
+        "id": "LA_D_1353213",
+        "unused": "-",
+        "attack": "A06",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0075",
+        "id": "LA_D_1355998",
+        "unused": "-",
+        "attack": "A04",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0103",
+        "id": "LA_D_1400319",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0077",
+        "id": "LA_D_1491971",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0074",
+        "id": "LA_D_1517231",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0075",
+        "id": "LA_D_1519820",
+        "unused": "-",
+        "attack": "A04",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0078",
+        "id": "LA_D_1659462",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0069",
+        "id": "LA_D_1766721",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0078",
+        "id": "LA_D_1769886",
+        "unused": "-",
+        "attack": "A05",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0069",
+        "id": "LA_D_2038170",
+        "unused": "-",
+        "attack": "A01",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0077",
+        "id": "LA_D_2078823",
+        "unused": "-",
+        "attack": "A03",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0075",
+        "id": "LA_D_2240941",
+        "unused": "-",
+        "attack": "A05",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0069",
+        "id": "LA_D_2681987",
+        "unused": "-",
+        "attack": "A02",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0100",
+        "id": "LA_D_2906873",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0069",
+        "id": "LA_D_3057702",
+        "unused": "-",
+        "attack": "A04",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0074",
+        "id": "LA_D_3075527",
+        "unused": "-",
+        "attack": "A02",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0077",
+        "id": "LA_D_3201304",
+        "unused": "-",
+        "attack": "A01",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0075",
+        "id": "LA_D_3215740",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0075",
+        "id": "LA_D_3316993",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0078",
+        "id": "LA_D_3324145",
+        "unused": "-",
+        "attack": "A03",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0069",
+        "id": "LA_D_3387040",
+        "unused": "-",
+        "attack": "A06",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0103",
+        "id": "LA_D_3416238",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0069",
+        "id": "LA_D_3542780",
+        "unused": "-",
+        "attack": "A06",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0077",
+        "id": "LA_D_3549588",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0075",
+        "id": "LA_D_3595115",
+        "unused": "-",
+        "attack": "A02",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0075",
+        "id": "LA_D_3747537",
+        "unused": "-",
+        "attack": "A03",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0069",
+        "id": "LA_D_3965390",
+        "unused": "-",
+        "attack": "A01",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0078",
+        "id": "LA_D_4014359",
+        "unused": "-",
+        "attack": "A02",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0078",
+        "id": "LA_D_4107575",
+        "unused": "-",
+        "attack": "A02",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0107",
+        "id": "LA_D_4226294",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0078",
+        "id": "LA_D_4296081",
+        "unused": "-",
+        "attack": "A06",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0078",
+        "id": "LA_D_4543912",
+        "unused": "-",
+        "attack": "A02",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0078",
+        "id": "LA_D_4698459",
+        "unused": "-",
+        "attack": "A01",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0075",
+        "id": "LA_D_4782067",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0078",
+        "id": "LA_D_4956135",
+        "unused": "-",
+        "attack": "A02",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0069",
+        "id": "LA_D_4996117",
+        "unused": "-",
+        "attack": "A03",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0077",
+        "id": "LA_D_5000705",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0074",
+        "id": "LA_D_5018490",
+        "unused": "-",
+        "attack": "A01",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0074",
+        "id": "LA_D_5213207",
+        "unused": "-",
+        "attack": "A06",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0069",
+        "id": "LA_D_5221844",
+        "unused": "-",
+        "attack": "A01",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0074",
+        "id": "LA_D_5305086",
+        "unused": "-",
+        "attack": "A06",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0106",
+        "id": "LA_D_5416674",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0103",
+        "id": "LA_D_5490922",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0074",
+        "id": "LA_D_5513082",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0074",
+        "id": "LA_D_5561293",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0105",
+        "id": "LA_D_5719323",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0103",
+        "id": "LA_D_5726006",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0077",
+        "id": "LA_D_5999948",
+        "unused": "-",
+        "attack": "A03",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0077",
+        "id": "LA_D_6024551",
+        "unused": "-",
+        "attack": "A04",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0074",
+        "id": "LA_D_6127270",
+        "unused": "-",
+        "attack": "A04",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0077",
+        "id": "LA_D_6137641",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0100",
+        "id": "LA_D_6262512",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0078",
+        "id": "LA_D_6291773",
+        "unused": "-",
+        "attack": "A04",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0105",
+        "id": "LA_D_6325680",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0100",
+        "id": "LA_D_6480348",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0075",
+        "id": "LA_D_6513075",
+        "unused": "-",
+        "attack": "A05",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0103",
+        "id": "LA_D_6549233",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0103",
+        "id": "LA_D_6594571",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0107",
+        "id": "LA_D_6777979",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0078",
+        "id": "LA_D_7091676",
+        "unused": "-",
+        "attack": "A05",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0069",
+        "id": "LA_D_7147397",
+        "unused": "-",
+        "attack": "A01",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0074",
+        "id": "LA_D_7204569",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0105",
+        "id": "LA_D_7261120",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0074",
+        "id": "LA_D_7270074",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0074",
+        "id": "LA_D_7346604",
+        "unused": "-",
+        "attack": "A03",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0078",
+        "id": "LA_D_7347960",
+        "unused": "-",
+        "attack": "A03",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0077",
+        "id": "LA_D_7391066",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0074",
+        "id": "LA_D_7420382",
+        "unused": "-",
+        "attack": "A06",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0107",
+        "id": "LA_D_7446319",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0106",
+        "id": "LA_D_7570899",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0074",
+        "id": "LA_D_7616531",
+        "unused": "-",
+        "attack": "A04",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0078",
+        "id": "LA_D_7971657",
+        "unused": "-",
+        "attack": "A05",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0074",
+        "id": "LA_D_7977320",
+        "unused": "-",
+        "attack": "A02",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0078",
+        "id": "LA_D_8023275",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0069",
+        "id": "LA_D_8065854",
+        "unused": "-",
+        "attack": "A06",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0069",
+        "id": "LA_D_8099338",
+        "unused": "-",
+        "attack": "A01",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0107",
+        "id": "LA_D_8267383",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0077",
+        "id": "LA_D_8358680",
+        "unused": "-",
+        "attack": "A03",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0077",
+        "id": "LA_D_8464454",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0075",
+        "id": "LA_D_8683478",
+        "unused": "-",
+        "attack": "A04",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0069",
+        "id": "LA_D_8812163",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0069",
+        "id": "LA_D_8817568",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0075",
+        "id": "LA_D_9124382",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0105",
+        "id": "LA_D_9417900",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0074",
+        "id": "LA_D_9502258",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0107",
+        "id": "LA_D_9543794",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0077",
+        "id": "LA_D_9602040",
+        "unused": "-",
+        "attack": "A05",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0077",
+        "id": "LA_D_9625547",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0069",
+        "id": "LA_D_9697774",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0103",
+        "id": "LA_D_9741135",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0078",
+        "id": "LA_D_9791780",
+        "unused": "-",
+        "attack": "-",
+        "label": "bonafide"
+      },
+      {
+        "speaker": "LA_0074",
+        "id": "LA_D_9829234",
+        "unused": "-",
+        "attack": "A05",
+        "label": "spoof"
+      },
+      {
+        "speaker": "LA_0077",
+        "id": "LA_D_9851042",
+        "unused": "-",
+        "attack": "A05",
+        "label": "spoof"
+      }
+    ]
+  },
+  "single_ffn_units": [
+    145,
+    395,
+    418,
+    526,
+    563,
+    700,
+    1261,
+    1435,
+    1505,
+    1964,
+    2168,
+    2244,
+    2300,
+    2392,
+    2627,
+    2946,
+    3040,
+    3262,
+    3277,
+    3485,
+    3661,
+    3817,
+    4051,
+    4086
+  ],
+  "rollback_ffn_units": [
+    145,
+    395,
+    418,
+    526,
+    563,
+    700,
+    1261,
+    1435,
+    1505,
+    1964,
+    2168,
+    2244
+  ],
+  "note": "Fixed pilot cohort. These are public protocol identifiers, not audio. Do not tune methods using evaluation labels."
+}

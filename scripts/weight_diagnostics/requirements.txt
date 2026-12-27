@@ -1,0 +1,5 @@
+# Add to the validated Torch/Fairseq runtime described in the project README.
+# The optional audio pilot also needs that runtime's original detector dependencies.
+numpy==1.23.5
+scipy==1.15.3
+matplotlib==3.7.5
